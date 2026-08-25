@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pink: #f7dce7;
+  --pink-deep: #d88aa5;
+  --pink-dark: #9e536f;
+  --ink: #171315;
+  --cream: #fffafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.section-label {
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--pink-dark);
+}
+
+.photo-placeholder {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(216, 138, 165, .25), transparent 30%),
+    linear-gradient(135deg, #fff, #f7dce7);
+}
+
+.photo-placeholder::after {
+  content: 'AJOUTER UNE PHOTO';
+  position: absolute;
+  inset: auto 1rem 1rem auto;
+  border: 1px solid rgba(23, 19, 21, .18);
+  background: rgba(255,255,255,.75);
+  padding: .55rem .75rem;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.fade-up {
+  animation: fadeUp .7s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
